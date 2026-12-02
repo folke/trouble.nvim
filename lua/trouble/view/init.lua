@@ -258,6 +258,23 @@ function M:jump(item, opts)
   if not vim.api.nvim_buf_is_loaded(item.buf) then
     vim.fn.bufload(item.buf)
   end
+  if item.pos[1] > vim.api.nvim_buf_line_count(item.buf) then
+    local name = vim.api.nvim_buf_get_name(item.buf)
+    local source = item.item
+    if item.source == "snacks" and not source.buf and source.cwd and source.file then
+      local path = vim.fs.normalize(source.file)
+      if not path:match("^/") and not path:match("^%a:/") then
+        path = vim.fs.normalize(source.cwd .. "/" .. path)
+      end
+      if vim.fn.resolve(name) ~= vim.fn.resolve(path) then
+        return Util.warn("Jump target differs from Snacks result: " .. path)
+      end
+    end
+    local buffer = vim.bo[item.buf]
+    if name ~= "" and buffer.buftype == "" and not buffer.modified and vim.fn.filereadable(name) == 0 then
+      return Util.warn("Cannot read jump target: " .. name)
+    end
+  end
   if not vim.bo[item.buf].buflisted then
     vim.bo[item.buf].buflisted = true
   end
@@ -284,7 +301,9 @@ function M:jump(item, opts)
   vim.api.nvim_win_set_buf(win, item.buf)
   -- order of the below seems important with splitkeep=screen
   vim.api.nvim_set_current_win(win)
-  vim.api.nvim_win_set_cursor(win, item.pos)
+  -- Results can refer to a removed line, and entering the window can change the buffer.
+  local row = math.min(item.pos[1], vim.api.nvim_buf_line_count(item.buf))
+  vim.api.nvim_win_set_cursor(win, { row, item.pos[2] })
   vim.api.nvim_win_call(win, function()
     vim.cmd("norm! zzzv")
   end)
