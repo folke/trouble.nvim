@@ -33,7 +33,8 @@ end
 M.filters = {
   buf = function(item, buf, ctx)
     if buf == 0 then
-      return ctx.main and ctx.main.filename == item.filename or false
+      local main = ctx.main
+      return main and (main.filename == item.filename or main.buf == item.buf) or false
     end
     return item.buf == buf
   end,
