@@ -1,4 +1,5 @@
 *trouble.nvim-examples.txt*                         trouble.nvim examples docs
+                                   For Neovim    Last change: 2026 December 08
 
 ==============================================================================
 Table of Contents                    *trouble.nvim-examples-table-of-contents*
@@ -20,7 +21,7 @@ Table of Contents                    *trouble.nvim-examples-table-of-contents*
 1. Window Options                       *trouble.nvim-examples-window-options*
 
 
-PREVIEW IN SMALL FLOAT TOP RIGHT*trouble.nvim-examples-window-options-preview-in-small-float-top-right*
+PREVIEW IN SMALL FLOAT TOP RIGHT *trouble.nvim-examples-window-options-preview-in-small-float-top-right*
 
 >lua
     {
@@ -43,7 +44,7 @@ PREVIEW IN SMALL FLOAT TOP RIGHT*trouble.nvim-examples-window-options-preview-in
 <
 
 
-PREVIEW IN A SPLIT TO THE RIGHT OF THE TROUBLE LIST*trouble.nvim-examples-window-options-preview-in-a-split-to-the-right-of-the-trouble-list*
+PREVIEW IN A SPLIT TO THE RIGHT OF THE TROUBLE LIST *trouble.nvim-examples-window-options-preview-in-a-split-to-the-right-of-the-trouble-list*
 
 >lua
     {
@@ -62,7 +63,7 @@ PREVIEW IN A SPLIT TO THE RIGHT OF THE TROUBLE LIST*trouble.nvim-examples-window
 <
 
 
-MAKE TROUBLE LOOK LIKE V2*trouble.nvim-examples-window-options-make-trouble-look-like-v2*
+MAKE TROUBLE LOOK LIKE V2 *trouble.nvim-examples-window-options-make-trouble-look-like-v2*
 
 >lua
     {
@@ -89,7 +90,7 @@ MAKE TROUBLE LOOK LIKE V2*trouble.nvim-examples-window-options-make-trouble-look
 2. Filtering                                 *trouble.nvim-examples-filtering*
 
 
-DIAGNOSTICS FOR THE CURRENT BUFFER ONLY*trouble.nvim-examples-filtering-diagnostics-for-the-current-buffer-only*
+DIAGNOSTICS FOR THE CURRENT BUFFER ONLY *trouble.nvim-examples-filtering-diagnostics-for-the-current-buffer-only*
 
 >lua
     {
@@ -103,7 +104,7 @@ DIAGNOSTICS FOR THE CURRENT BUFFER ONLY*trouble.nvim-examples-filtering-diagnost
 <
 
 
-DIAGNOSTICS FOR THE CURRENT BUFFER AND ERRORS FROM THE CURRENT PROJECT*trouble.nvim-examples-filtering-diagnostics-for-the-current-buffer-and-errors-from-the-current-project*
+DIAGNOSTICS FOR THE CURRENT BUFFER AND ERRORS FROM THE CURRENT PROJECT *trouble.nvim-examples-filtering-diagnostics-for-the-current-buffer-and-errors-from-the-current-project*
 
 >lua
     {
@@ -159,7 +160,7 @@ Once those are resolved, less severe diagnostics will be shown.
 3. Other                                         *trouble.nvim-examples-other*
 
 
-AUTOMATICALLY OPEN TROUBLE QUICKFIX*trouble.nvim-examples-other-automatically-open-trouble-quickfix*
+AUTOMATICALLY OPEN TROUBLE QUICKFIX *trouble.nvim-examples-other-automatically-open-trouble-quickfix*
 
 >lua
     vim.api.nvim_create_autocmd("QuickFixCmdPost", {
@@ -172,13 +173,13 @@ AUTOMATICALLY OPEN TROUBLE QUICKFIX*trouble.nvim-examples-other-automatically-op
 Test with something like `:silent grep vim %`
 
 
-OPEN TROUBLE QUICKFIX WHEN THE QF LIST OPENS*trouble.nvim-examples-other-open-trouble-quickfix-when-the-qf-list-opens*
+OPEN TROUBLE QUICKFIX WHEN THE QF LIST OPENS *trouble.nvim-examples-other-open-trouble-quickfix-when-the-qf-list-opens*
 
 
   This is **NOT** recommended, since you won’t be able to use the quickfix list
   for other things.
 >lua
-    
+
     vim.api.nvim_create_autocmd("BufRead", {
       callback = function(ev)
         if vim.bo[ev.buf].buftype == "quickfix" then

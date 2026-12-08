@@ -1,4 +1,5 @@
 *trouble.nvim-filter.txt*                             trouble.nvim filter docs
+                                   For Neovim    Last change: 2026 December 08
 
 ==============================================================================
 Table of Contents                      *trouble.nvim-filter-table-of-contents*

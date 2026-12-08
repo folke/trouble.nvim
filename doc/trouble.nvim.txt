@@ -1,4 +1,5 @@
 *trouble.nvim.txt*                                           trouble.nvim docs
+                                   For Neovim    Last change: 2026 December 08
 
 ==============================================================================
 Table of Contents                             *trouble.nvim-table-of-contents*
@@ -131,7 +132,7 @@ Default Settings ~
     ---@class trouble.Mode: trouble.Config,trouble.Section.spec
     ---@field desc? string
     ---@field sections? string[]
-    
+
     ---@class trouble.Config
     ---@field mode? string
     ---@field config? fun(opts:trouble.Config)
@@ -411,212 +412,212 @@ API ~
     ---@param opts? trouble.Mode | { new?: boolean, refresh?: boolean } | string
     ---@return trouble.View?
     require("trouble").open(opts)
-    
+
     -- Closes the last open view matching the filter.
     ---@param opts? trouble.Mode|string
     ---@return trouble.View?
     require("trouble").close(opts)
-    
+
     -- Toggle the view with the given mode.
     ---@param opts? trouble.Mode|string
     ---@return trouble.View?
     require("trouble").toggle(opts)
-    
+
     -- Returns true if there is an open view matching the mode.
     ---@param opts? trouble.Mode|string
     require("trouble").is_open(opts)
-    
+
     -- Refresh all open views. Normally this is done automatically,
     -- unless you disabled auto refresh.
     ---@param opts? trouble.Mode|string
     require("trouble").refresh(opts)
-    
+
     -- Get all items from the active view for a given mode.
     ---@param opts? trouble.Mode|string
     require("trouble").get_items(opts)
-    
+
     -- Renders a trouble list as a statusline component.
     -- Check the docs for examples.
     ---@param opts? trouble.Mode|string|{hl_group?:string}
     ---@return {get: (fun():string), has: (fun():boolean)}
     require("trouble").statusline(opts)
-    
+
     -- Closes the preview and goes to the main window.
     -- The Trouble window is not closed.
     ---@param opts? trouble.Mode | { new? : boolean } | string
     ---@return trouble.View
     require("trouble").cancel(opts)
-    
+
     -- Open the preview
     ---@param opts? trouble.Mode | { new? : boolean } | string
     ---@return trouble.View
     require("trouble").delete(opts)
-    
+
     -- filter
     ---@param opts? trouble.Mode | { new? : boolean } | string
     ---@return trouble.View
     require("trouble").filter(opts)
-    
+
     -- Go to the first item
     ---@param opts? trouble.Mode | { new? : boolean } | string
     ---@return trouble.View
     require("trouble").first(opts)
-    
+
     -- Focus the trouble window
     ---@param opts? trouble.Mode | { new? : boolean } | string
     ---@return trouble.View
     require("trouble").focus(opts)
-    
-    -- Fold close 
+
+    -- Fold close
     ---@param opts? trouble.Mode | { new? : boolean } | string
     ---@return trouble.View
     require("trouble").fold_close(opts)
-    
+
     -- fold close all
     ---@param opts? trouble.Mode | { new? : boolean } | string
     ---@return trouble.View
     require("trouble").fold_close_all(opts)
-    
+
     -- Fold close recursive
     ---@param opts? trouble.Mode | { new? : boolean } | string
     ---@return trouble.View
     require("trouble").fold_close_recursive(opts)
-    
+
     -- fold disable
     ---@param opts? trouble.Mode | { new? : boolean } | string
     ---@return trouble.View
     require("trouble").fold_disable(opts)
-    
+
     -- fold enable
     ---@param opts? trouble.Mode | { new? : boolean } | string
     ---@return trouble.View
     require("trouble").fold_enable(opts)
-    
+
     -- fold more
     ---@param opts? trouble.Mode | { new? : boolean } | string
     ---@return trouble.View
     require("trouble").fold_more(opts)
-    
-    -- Fold open 
+
+    -- Fold open
     ---@param opts? trouble.Mode | { new? : boolean } | string
     ---@return trouble.View
     require("trouble").fold_open(opts)
-    
+
     -- fold open all
     ---@param opts? trouble.Mode | { new? : boolean } | string
     ---@return trouble.View
     require("trouble").fold_open_all(opts)
-    
+
     -- Fold open recursive
     ---@param opts? trouble.Mode | { new? : boolean } | string
     ---@return trouble.View
     require("trouble").fold_open_recursive(opts)
-    
+
     -- fold reduce
     ---@param opts? trouble.Mode | { new? : boolean } | string
     ---@return trouble.View
     require("trouble").fold_reduce(opts)
-    
-    -- Fold toggle 
+
+    -- Fold toggle
     ---@param opts? trouble.Mode | { new? : boolean } | string
     ---@return trouble.View
     require("trouble").fold_toggle(opts)
-    
+
     -- fold toggle enable
     ---@param opts? trouble.Mode | { new? : boolean } | string
     ---@return trouble.View
     require("trouble").fold_toggle_enable(opts)
-    
+
     -- Fold toggle recursive
     ---@param opts? trouble.Mode | { new? : boolean } | string
     ---@return trouble.View
     require("trouble").fold_toggle_recursive(opts)
-    
+
     -- fold update
     ---@param opts? trouble.Mode | { new? : boolean } | string
     ---@return trouble.View
     require("trouble").fold_update(opts)
-    
+
     -- fold update all
     ---@param opts? trouble.Mode | { new? : boolean } | string
     ---@return trouble.View
     require("trouble").fold_update_all(opts)
-    
+
     -- Show the help
     ---@param opts? trouble.Mode | { new? : boolean } | string
     ---@return trouble.View
     require("trouble").help(opts)
-    
+
     -- Dump the item to the console
     ---@param opts? trouble.Mode | { new? : boolean } | string
     ---@return trouble.View
     require("trouble").inspect(opts)
-    
+
     -- Jump to the item if on an item, otherwise fold the node
     ---@param opts? trouble.Mode | { new? : boolean } | string
     ---@return trouble.View
     require("trouble").jump(opts)
-    
+
     -- Jump to the item and close the trouble window
     ---@param opts? trouble.Mode | { new? : boolean } | string
     ---@return trouble.View
     require("trouble").jump_close(opts)
-    
+
     -- Jump to the item if on an item, otherwise do nothing
     ---@param opts? trouble.Mode | { new? : boolean } | string
     ---@return trouble.View
     require("trouble").jump_only(opts)
-    
+
     -- Open the item in a split
     ---@param opts? trouble.Mode | { new? : boolean } | string
     ---@return trouble.View
     require("trouble").jump_split(opts)
-    
+
     -- Open the item in a split and close the trouble window
     ---@param opts? trouble.Mode | { new? : boolean } | string
     ---@return trouble.View
     require("trouble").jump_split_close(opts)
-    
+
     -- Open the item in a vsplit
     ---@param opts? trouble.Mode | { new? : boolean } | string
     ---@return trouble.View
     require("trouble").jump_vsplit(opts)
-    
+
     -- Open the item in a vsplit and close the trouble window
     ---@param opts? trouble.Mode | { new? : boolean } | string
     ---@return trouble.View
     require("trouble").jump_vsplit_close(opts)
-    
+
     -- Go to the last item
     ---@param opts? trouble.Mode | { new? : boolean } | string
     ---@return trouble.View
     require("trouble").last(opts)
-    
+
     -- Go to the next item
     ---@param opts? trouble.Mode | { new? : boolean } | string
     ---@return trouble.View
     require("trouble").next(opts)
-    
+
     -- Go to the previous item
     ---@param opts? trouble.Mode | { new? : boolean } | string
     ---@return trouble.View
     require("trouble").prev(opts)
-    
+
     -- Open the preview
     ---@param opts? trouble.Mode | { new? : boolean } | string
     ---@return trouble.View
     require("trouble").preview(opts)
-    
+
     -- Refresh the trouble source
     ---@param opts? trouble.Mode | { new? : boolean } | string
     ---@return trouble.View
     require("trouble").refresh(opts)
-    
+
     -- Toggle the preview
     ---@param opts? trouble.Mode | { new? : boolean } | string
     ---@return trouble.View
     require("trouble").toggle_preview(opts)
-    
+
     -- Toggle the auto refresh
     ---@param opts? trouble.Mode | { new? : boolean } | string
     ---@return trouble.View
@@ -632,12 +633,12 @@ action:
 >lua
     local actions = require("telescope.actions")
     local open_with_trouble = require("trouble.sources.telescope").open
-    
+
     -- Use this to add more results without clearing the trouble list
     local add_to_trouble = require("trouble.sources.telescope").add
-    
+
     local telescope = require("telescope")
-    
+
     telescope.setup({
       defaults = {
         mappings = {
@@ -703,51 +704,51 @@ Highlight Groups ~
 
   Highlight Group            Default Group             Description
   -------------------------- ------------------------- -------------
-  TroubleBasename            TroubleFilename           
-  TroubleCode                Special                   
-  TroubleCount               TabLineSel                
-  TroubleDirectory           Directory                 
-  TroubleFilename            Directory                 
-  TroubleIconArray           @punctuation.bracket      
-  TroubleIconBoolean         @boolean                  
-  TroubleIconClass           @type                     
-  TroubleIconConstant        @constant                 
-  TroubleIconConstructor     @constructor              
-  TroubleIconDirectory       Special                   
-  TroubleIconEnum            @lsp.type.enum            
-  TroubleIconEnumMember      @lsp.type.enumMember      
-  TroubleIconEvent           Special                   
-  TroubleIconField           @variable.member          
-  TroubleIconFile            Normal                    
-  TroubleIconFunction        @function                 
-  TroubleIconInterface       @lsp.type.interface       
-  TroubleIconKey             @lsp.type.keyword         
-  TroubleIconMethod          @function.method          
-  TroubleIconModule          @module                   
-  TroubleIconNamespace       @module                   
-  TroubleIconNull            @constant.builtin         
-  TroubleIconNumber          @number                   
-  TroubleIconObject          @constant                 
-  TroubleIconOperator        @operator                 
-  TroubleIconPackage         @module                   
-  TroubleIconProperty        @property                 
-  TroubleIconString          @string                   
-  TroubleIconStruct          @lsp.type.struct          
-  TroubleIconTypeParameter   @lsp.type.typeParameter   
-  TroubleIconVariable        @variable                 
-  TroubleIndent              LineNr                    
-  TroubleIndentFoldClosed    CursorLineNr              
-  TroubleIndentFoldOpen      TroubleIndent             
-  TroubleIndentLast          TroubleIndent             
-  TroubleIndentMiddle        TroubleIndent             
-  TroubleIndentTop           TroubleIndent             
-  TroubleIndentWs            TroubleIndent             
-  TroubleNormal              NormalFloat               
-  TroubleNormalNC            NormalFloat               
-  TroublePos                 LineNr                    
-  TroublePreview             Visual                    
-  TroubleSource              Comment                   
-  TroubleText                Normal                    
+  TroubleBasename            TroubleFilename
+  TroubleCode                Special
+  TroubleCount               TabLineSel
+  TroubleDirectory           Directory
+  TroubleFilename            Directory
+  TroubleIconArray           @punctuation.bracket
+  TroubleIconBoolean         @boolean
+  TroubleIconClass           @type
+  TroubleIconConstant        @constant
+  TroubleIconConstructor     @constructor
+  TroubleIconDirectory       Special
+  TroubleIconEnum            @lsp.type.enum
+  TroubleIconEnumMember      @lsp.type.enumMember
+  TroubleIconEvent           Special
+  TroubleIconField           @variable.member
+  TroubleIconFile            Normal
+  TroubleIconFunction        @function
+  TroubleIconInterface       @lsp.type.interface
+  TroubleIconKey             @lsp.type.keyword
+  TroubleIconMethod          @function.method
+  TroubleIconModule          @module
+  TroubleIconNamespace       @module
+  TroubleIconNull            @constant.builtin
+  TroubleIconNumber          @number
+  TroubleIconObject          @constant
+  TroubleIconOperator        @operator
+  TroubleIconPackage         @module
+  TroubleIconProperty        @property
+  TroubleIconString          @string
+  TroubleIconStruct          @lsp.type.struct
+  TroubleIconTypeParameter   @lsp.type.typeParameter
+  TroubleIconVariable        @variable
+  TroubleIndent              LineNr
+  TroubleIndentFoldClosed    CursorLineNr
+  TroubleIndentFoldOpen      TroubleIndent
+  TroubleIndentLast          TroubleIndent
+  TroubleIndentMiddle        TroubleIndent
+  TroubleIndentTop           TroubleIndent
+  TroubleIndentWs            TroubleIndent
+  TroubleNormal              NormalFloat
+  TroubleNormalNC            NormalFloat
+  TroublePos                 LineNr
+  TroublePreview             Visual
+  TroubleSource              Comment
+  TroubleText                Normal
 ==============================================================================
 2. Links                                                  *trouble.nvim-links*
 
