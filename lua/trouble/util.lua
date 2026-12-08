@@ -26,6 +26,11 @@ function M.try(fn, opts)
 end
 
 M.islist = vim.islist or vim.tbl_islist
+M.uri = vim.uri or {
+  from_buf = vim.uri_from_bufnr,
+  to_buf = vim.uri_to_bufnr,
+  to_fname = vim.uri_to_fname,
+}
 
 ---@alias NotifyOpts {level?: number, title?: string, once?: boolean, id?:string}
 
@@ -226,7 +231,7 @@ end
 ---@return table<number, string>?
 function M.get_lines(opts)
   if opts.buf then
-    local uri = vim.uri_from_bufnr(opts.buf)
+    local uri = M.uri.from_buf(opts.buf)
 
     if uri:sub(1, 4) ~= "file" then
       vim.fn.bufload(opts.buf)
@@ -242,7 +247,7 @@ function M.get_lines(opts)
       end
       return lines
     end
-    opts.path = vim.uri_to_fname(uri)
+    opts.path = M.uri.to_fname(uri)
   elseif not opts.path then
     error("buf or filename is required")
   end

@@ -495,8 +495,8 @@ function M.locations_to_ranges(client, locs)
   local ret = {} ---@type table<lsp.Loc,trouble.Range.lsp>
 
   for uri, t in pairs(todo) do
-    local buf = vim.uri_to_bufnr(uri)
-    local filename = vim.uri_to_fname(uri)
+    local buf = Util.uri.to_buf(uri)
+    local filename = Util.uri.to_fname(uri)
     local lines = Util.get_lines({ rows = vim.tbl_keys(t.rows), buf = buf }) or {}
     for _, loc in ipairs(t.locs) do
       local range = loc.range or loc.targetSelectionRange
