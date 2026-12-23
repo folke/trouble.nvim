@@ -41,7 +41,12 @@ M.filters = {
   ---@param fts string|string[]
   ft = function(item, fts, _)
     fts = type(fts) == "table" and fts or { fts }
-    local ft = item.buf and vim.bo[item.buf].filetype
+    local ft
+    if type(item.get_ft) == "function" then
+      ft = item:get_ft()
+    elseif item.buf and vim.api.nvim_buf_is_valid(item.buf) then
+      ft = vim.bo[item.buf].filetype
+    end
     return ft and vim.tbl_contains(fts, ft) or false
   end,
   range = function(item, buf, ctx)
