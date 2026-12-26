@@ -86,7 +86,14 @@ end
 
 function M:get_lang(buf)
   local ft = self:get_ft(buf)
-  return ft and ft ~= "" and vim.treesitter.language.get_lang(ft) or nil
+  local lang = ft and ft ~= "" and vim.treesitter.language.get_lang(ft) or nil
+  if not lang then
+    return
+  end
+  -- Filetypes such as `text` have no parser. Before Neovim 0.11, `add` throws
+  -- for a missing parser; since then it returns an error instead.
+  local ok, _, err = pcall(vim.treesitter.language.add, lang)
+  return ok and not err and lang or nil
 end
 
 function M:__index(k)
